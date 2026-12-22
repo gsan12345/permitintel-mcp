@@ -5,7 +5,7 @@
     "               Windows %APPDATA%\\Claude\\claude_desktop_config.json",
     "Replace pmit_your_key with your own key from https://permitintel.ai/trial (14 days, no card).",
     "Merge the mcpServers entry into your existing file; do not overwrite the whole file.",
-    "Verified against the live server 2026-10-03: initialize + tools/list return 4 tools over",
+    "Checked against the live server 2026-12-22: initialize + tools/list return 40 tools over",
     "streamable-http at protocol 2025-06-18. A GET to /api/mcp returns 405 by design, so a 405 in a",
     "connectivity test means something issued a GET, not that the server is down.",
     "If your Claude Desktop build predates remote MCP support, use the mcp-remote bridge shown in",

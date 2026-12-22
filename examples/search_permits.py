@@ -3,8 +3,8 @@
 
     pip install requests
     export PERMITINTEL_API_KEY=pmit_your_key
-    python3 search_permits.py address "4250 Biscayne Blvd"
-    python3 search_permits.py contractor CCC1332541
+    python3 search_permits.py address "123 Example St"
+    python3 search_permits.py contractor your_license_number
     python3 search_permits.py feed 2026-10-02T00:00:00Z
 
 Get a key at https://permitintel.ai/trial (14 days, no card).
@@ -94,8 +94,9 @@ def show(rows: list[dict]) -> None:
 
 
 def main() -> int:
-    mode = sys.argv[1] if len(sys.argv) > 1 else "contractor"
-    arg = sys.argv[2] if len(sys.argv) > 2 else "CCC1332541"
+    if len(sys.argv) < 3:
+        sys.exit("Usage: search_permits.py address|contractor|feed <value>")
+    mode, arg = sys.argv[1], sys.argv[2]
 
     if mode == "address":
         d = call({"address": arg, "limit": 5})
@@ -133,7 +134,7 @@ def main() -> int:
         sys.exit("mode must be address, contractor or feed")
 
     print("\nDisclosure, and it belongs in whatever you show a user:")
-    print(f"  {call({'contractor': 'CCC1332541', 'limit': 1})['disclosure']}")
+    print(f"  {d.get('disclosure')}")
     return 0
 
 

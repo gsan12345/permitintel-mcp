@@ -8,7 +8,7 @@ configs, and runnable examples for it. The server itself is hosted; nothing here
 Remote endpoint: `https://permitintel.ai/api/mcp` (streamable HTTP, protocol 2025-06-18).
 Manifest: `https://permitintel.ai/.well-known/mcp.json`. A GET to the endpoint returns 405 by design; POST.
 
-Tools: `verify_license`, `search_permits`, `lookup_contractor`, `roof_lookup`.
+40 tools, including `verify_license`, `search_permits`, `lookup_contractor` and `roof_lookup`.
 
 `tools/list` needs no key, so you can point a client at it and see the surface before signing up.
 Calls need a key. 14-day trial at https://permitintel.ai/trial, no card.
@@ -31,21 +31,21 @@ Ready-made configs: [`examples/mcp-claude-desktop.json`](examples/mcp-claude-des
 ## What it answers
 
 What permits exist at this address. What has this contractor pulled, where, and how recently. Is
-this Florida license active or did it lapse. How old is the roof on this property and what is it made of.
+this contractor license active or did it lapse. How old is the roof on this property and what is it made of.
 
-Scope on November 8, 2026: 106,253,273 permit records across all 50 states,
-in 2,682 published jurisdictions. These figures move with every nightly load; the live numbers,
-per state and per jurisdiction, are at `GET https://permitintel.ai/api/v1/coverage` (no key needed,
-costs 0 records).
+More than 117 million permit records across all 50 states as of December 2026. Current counts by
+state: https://permitintel.ai/coverage. The same per-state totals come from
+`GET https://permitintel.ai/api/v1/coverage` with no key; per-jurisdiction detail there needs a key
+and costs no records.
 
 Two limits you will hit. Counts are floors: we hold what the permit offices publish, and every
 response carries a `disclosure` field, so phrase answers as "at least N on record". License
-verification is Florida only; the permit data is national, the DBPR join is not.
+verification is not available in every state; the permit data covers all 50.
 
 ## REST API
 
-OpenAPI 3.1 document: [`openapi/permitintel-v1.yaml`](openapi/permitintel-v1.yaml).
-Docs: https://permitintel.ai/docs. Runnable curl, Python and Node samples with real output:
+OpenAPI 3.1 document: https://permitintel.ai/openapi.json.
+Docs: https://permitintel.ai/docs. Runnable curl, Python and Node samples with illustrative output:
 [`examples/README.md`](examples/README.md).
 
 ## Links

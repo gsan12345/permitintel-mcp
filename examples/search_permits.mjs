@@ -3,10 +3,10 @@
  * Search building permits with the PermitIntel REST API (Node 18+, built-in fetch).
  *
  *   export PERMITINTEL_API_KEY=pmit_your_key
- *   node search_permits.mjs address "4250 Biscayne Blvd"
- *   node search_permits.mjs contractor CCC1332541
+ *   node search_permits.mjs address "123 Example St"
+ *   node search_permits.mjs contractor your_license_number
  *   node search_permits.mjs feed 2026-10-02T00:00:00Z
- *   node search_permits.mjs license CCC1332541     # license status, REST form
+ *   node search_permits.mjs license your_license_number   # contractor profile, REST form
  *
  * No dependencies. Get a key at https://permitintel.ai/trial (14 days, no card).
  *
@@ -83,8 +83,12 @@ function show(rows) {
   }
 }
 
-const mode = process.argv[2] ?? 'contractor';
-const arg = process.argv[3] ?? 'CCC1332541';
+const mode = process.argv[2];
+const arg = process.argv[3];
+if (!mode || !arg) {
+  console.error('Usage: node search_permits.mjs address|contractor|feed|license <value>');
+  process.exit(1);
+}
 
 if (mode === 'address' || mode === 'contractor') {
   const d = await call('/permits', { [mode]: arg, limit: 5 });
@@ -109,8 +113,9 @@ if (mode === 'address' || mode === 'contractor') {
     if (page >= 3) { console.log(`stopping this demo after 3 pages; cursor still live, ${total} rows`); break; }
   }
 } else if (mode === 'license') {
-  // There is NO REST verify endpoint. /api/v1/verify, /verify_license and /roof
-  // are all 404. verify_license is an MCP tool; this is the REST equivalent.
+  // The contractor profile, which carries license_status, license_type and both
+  // license dates. For license status alone, GET /api/v1/verify/license (see
+  // verify_license.sh) or the verify_license MCP tool.
   const d = await call(`/contractors/${encodeURIComponent(arg)}`, {});
   const c = d.contractor;
   for (const k of ['license_number', 'business_name', 'license_type', 'license_status',
