@@ -7,7 +7,7 @@
     "'permitintel-bridged' uses the mcp-remote npx bridge and is the fallback for any client build",
     "that cannot speak streamable-http directly. Enable one, not both: two connections to the same",
     "server means every tool appears twice in the model's tool list.",
-    "Verified against the live server 2026-10-03: 4 tools, protocol 2025-06-18."
+    "Checked against the live server 2026-12-22: 40 tools, protocol 2025-06-18."
   ],
   "mcpServers": {
     "permitintel": {
